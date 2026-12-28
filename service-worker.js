@@ -3,7 +3,7 @@
    Caches the app shell for offline use
    ============================================================ */
 
-const CACHE_NAME = 'cc-practice-v1';
+const CACHE_NAME = 'cc-practice-v2';
 const ASSETS = [
   './',
   './index.html',

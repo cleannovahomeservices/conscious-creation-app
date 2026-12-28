@@ -1125,3 +1125,9 @@ strong { color: var(--text); font-weight: 600; }
     bottom: 40px;
   }
 }
+
+/* Midday Pause: keep the text clear of the top bar */
+#midday-pause .phone-content { padding-top: 84px; }
+
+/* Days Walked: the number stays clear of the label below it */
+#days-walked-number { font-variant-numeric: lining-nums; padding-bottom: 10px; }

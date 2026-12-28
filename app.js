@@ -41,10 +41,10 @@ const TEACHINGS = {
   teachings: [
     {
       id: 'identity',
-      title: 'Identity Precedes Manifestation',
+      title: 'Identity Precedes Creation',
       decree: 'I create not what I want, but what I AM.',
       body: [
-        'You do not manifest what you want — you manifest what you ARE.',
+        'You do not create what you want. You create what you ARE.',
         'The personal mind chases the form: <em>if I get this thing, I will be that person.</em> The order is reversed. The Self is first; the form follows. You step into the identity, and life rearranges itself around the new ground.',
         'Choose one identity to step into. Not "I want to be." But "I AM."'
       ]
@@ -55,7 +55,7 @@ const TEACHINGS = {
       decree: 'What wants to come through me, I welcome.',
       body: [
         'Imagination is not invention. Imagination is reception.',
-        'You do not figure out what to manifest. You listen for what is already moving in you, asking to be brought through. The vision is not what you want — it is what already exists in the unmanifest, presenting itself to be brought through.',
+        'You do not figure out what to create. You listen for what is already moving in you, asking to be brought through. The vision is not what you want — it is what already exists in the unmanifest, presenting itself to be brought through.',
         'Sit in stillness. Ask quietly: <em>what wants to come through me?</em> Receive what arises.'
       ]
     },
@@ -75,7 +75,7 @@ const TEACHINGS = {
       decree: 'Feeling is the gestational power.',
       body: [
         'Thought without feeling does not impress consciousness.',
-        'The body is the gestational womb. Without the feeling, the womb is empty. With it, manifestation becomes inevitable.',
+        'The body is the gestational womb. Without the feeling, the womb is empty. With it, creation becomes inevitable.',
         'Find the feeling of the wish fulfilled and stay there. Where in the body does it live? Let it expand from there. Let the cells receive it.'
       ]
     },
@@ -117,7 +117,7 @@ const TEACHINGS = {
       decree: 'The remedy: wholeness first, then desire.',
       body: [
         'The most common diversion. To want something while feeling its absence is to confirm the absence.',
-        'The remedy: feel the wholeness first. From wholeness, the wanting becomes preference, not need. From preference, manifestation becomes effortless.'
+        'The remedy: feel the wholeness first. From wholeness, the wanting becomes preference, not need. From preference, creation becomes effortless.'
       ]
     },
     {
@@ -152,7 +152,7 @@ const TEACHINGS = {
       title: 'Egoic Appropriation',
       decree: 'The remedy: I AM not the doer.',
       body: [
-        'When the personality claims credit for what the Self has done. <em>I manifested this.</em>',
+        'When the personality claims credit for what the Self has done. <em>I created this.</em>',
         'The remedy is humility — not as performance, but as accuracy. The Self does the work. You witness.'
       ]
     },
@@ -170,7 +170,7 @@ const TEACHINGS = {
       title: 'Comparison',
       decree: 'The remedy: my path is mine.',
       body: [
-        'Measuring your manifestation against another\'s. The diversion that ends all manifestation.',
+        'Measuring your creation against another\'s. The diversion that ends all creation.',
         'The Self that moves through you is not the Self that moves through them. Your timing, your forms, your way are yours alone.'
       ]
     }
@@ -561,6 +561,7 @@ function openLetter(letter) {
 }
 
 function renderPath() {
+  state.practice.daysWalked = Object.keys(state.practice.history).length;
   document.getElementById('days-walked-number').textContent = state.practice.daysWalked;
 
   // Week calendar
@@ -699,8 +700,9 @@ function markPracticeWalked() {
   const today = getTodayKey();
   if (!state.practice.history[today]) {
     state.practice.history[today] = {};
-    state.practice.daysWalked++;
   }
+  // Count the days from the record itself, so the number is always right
+  state.practice.daysWalked = Object.keys(state.practice.history).length;
   saveState();
 }
 
